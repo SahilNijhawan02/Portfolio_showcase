@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+
+{% block title %}
+About
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-center align-items-center mt-5">
+  <div class="card shadow-lg border-0 p-5 about-card text-center" style="max-width: 600px; width: 100%;">
+    
+    <h1 class="fw-bold text-gradient mb-3">👋 About Me</h1>
+    <p class="text-muted mb-4">
+      Welcome to my portfolio! Here I share my projects, ideas, and creative work.  
+      I’m passionate about building elegant solutions with Django and modern web technologies.
+    </p>
+
+    <p class="text-muted mb-0">
+      Feel free to explore my portfolio or get in touch for collaborations.  
+      🚀 Let’s create something amazing together!
+    </p>
+  </div>
+</div>
+
+<style>
+  /* Gradient Heading */
+  .text-gradient {
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Card */
+  .about-card {
+    border-radius: 1rem;
+    background: rgba(18, 18, 18, 0.9);
+    backdrop-filter: blur(10px);
+  }
+
+  /* Text Styling */
+  p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+</style>
+
+{% endblock %}

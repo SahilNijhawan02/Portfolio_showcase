@@ -1,0 +1,85 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Welcome Back 👋
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-center align-items-center mt-5">
+  <div class="card shadow-lg border-0 p-5 login-card" style="max-width: 500px; width: 100%;">
+    
+    <h2 class="fw-bold text-center text-gradient mb-4">🔑 Login</h2>
+
+    <form method="post" class="form">
+      {% csrf_token %}
+      <div class="form-group mb-3">
+        {{ form.as_p }}
+      </div>
+      <button class="btn btn-modern w-100 py-2" type="submit">🚀 Login</button>
+    </form>
+
+    <p class="text-center mt-3 text-muted">
+      Don’t have an account?  
+      <a href="{% url 'register' %}" class="text-gradient fw-bold">Register here</a>
+    </p>
+  </div>
+</div>
+
+<style>
+  /* ----------------- Gradient Heading ----------------- */
+  .text-gradient {
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* ----------------- Login Card ----------------- */
+  .login-card {
+    border-radius: 1rem;
+    background: rgba(18, 18, 18, 0.9);
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .login-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+  }
+
+  /* ----------------- Modern Button ----------------- */
+  .btn-modern {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    border: none;
+    color: white !important;
+    font-weight: 600;
+    border-radius: 30px;
+    transition: transform 0.3s ease, background 0.3s ease;
+  }
+  .btn-modern:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #2575fc, #6a11cb);
+  }
+
+  /* ----------------- Django Form Inputs ----------------- */
+  input, select, textarea {
+    border-radius: 10px !important;
+    border: 1px solid rgba(255,255,255,0.2) !important;
+    background: rgba(255,255,255,0.05) !important;
+    color: #fff !important;
+    padding: 10px;
+    width: 100%;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: #6a11cb !important;
+    box-shadow: 0 0 0 0.2rem rgba(106,17,203,.25) !important;
+  }
+
+  /* ----------------- Placeholder Color ----------------- */
+  ::placeholder {
+    color: rgba(255,255,255,0.6);
+    opacity: 1;
+  }
+</style>
+
+{% endblock %}

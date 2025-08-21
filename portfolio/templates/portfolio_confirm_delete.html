@@ -1,0 +1,76 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Portfolio | Delete Entry
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-center align-items-center mt-5">
+  <div class="card shadow-lg border-0 p-5 confirm-card text-center" style="max-width: 500px; width: 100%;">
+    
+    <h2 class="fw-bold text-gradient mb-4">⚠️ Confirm Deletion</h2>
+    <p class="text-muted mb-4">
+      Are you sure you want to <strong>remove this portfolio entry</strong>?  
+      This action <span class="text-danger">cannot be undone</span>.
+    </p>
+
+    <!-- Portfolio preview -->
+    <div class="mb-4">
+      {% if portfolio.photo %}
+        <img src="{{ portfolio.photo.url }}" alt="Portfolio preview" class="img-fluid rounded shadow-sm" style="max-height: 200px;">
+      {% endif %}
+      <p class="mt-2"><em>{{ portfolio.title|default:"(Untitled Project)" }}</em></p>
+    </div>
+
+    <form method="post" class="d-flex justify-content-center gap-3">
+      {% csrf_token %}
+      <button class="btn btn-danger rounded-pill px-4 py-2" type="submit">🗑 Delete</button>
+      <a class="btn btn-outline-light rounded-pill px-4 py-2" href="{% url 'portfolio_list' %}">✖ Cancel</a>
+    </form>
+  </div>
+</div>
+
+<style>
+  /* Gradient Heading */
+  .text-gradient {
+    background: linear-gradient(90deg, #ff00f7, #3309ee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Card */
+  .confirm-card {
+    border-radius: 1rem;
+    background: rgba(18, 18, 18, 0.9);
+    backdrop-filter: blur(10px);
+  }
+
+  /* Buttons */
+  .btn-danger {
+    background: linear-gradient(135deg, #fa6e02, #fd0303);
+    border-radius: 30px;
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+    transition: 0.3s ease;
+  }
+  .btn-danger:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #fe9e59, #fa5b5b);
+  }
+
+  .btn-outline-light {
+    border-radius: 30px;
+    padding: 0.5rem 1rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    transition: 0.3s ease;
+  }
+  .btn-outline-light:hover {
+    transform: translateY(-2px);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+  }
+</style>
+
+{% endblock %}
